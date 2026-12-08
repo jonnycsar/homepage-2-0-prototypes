@@ -1699,6 +1699,9 @@ html.dv-open .dv{transform:none;visibility:visible;transition:transform .34s cub
 .dv .seg button[aria-pressed="true"]{background:var(--dv-panel);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .dv .row2{display:flex;gap:8px;flex-wrap:wrap}
 .dv .btn{flex:1 1 0;height:36px;border-radius:999px;border:1px solid var(--dv-line);background:var(--dv-panel);color:var(--dv-ink);font:600 13px/18px Inter,system-ui,sans-serif;cursor:pointer;padding:0 14px;white-space:nowrap}
+.dv .dv-back{position:absolute;top:16px;left:20px;height:32px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;background:var(--dv-seg);color:var(--dv-ink);font:600 13px/18px Inter,system-ui,sans-serif;text-decoration:none}
+.dv .dv-back:hover{background:#E2DAD5}
+.dv .dv-back:focus-visible{outline:2px solid var(--dv-accent);outline-offset:2px}
 .dv a.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;line-height:34px}
 .dv .btn.primary{border:0;background:var(--dv-ink);color:var(--dv-canvas);display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .dv .btn.primary svg{width:16px;height:16px;flex:0 0 auto}
@@ -1738,6 +1741,7 @@ html.dv-open .dv-bubble{opacity:1;background:#160e0b;color:#fff}
 
 <aside class="dv dv-l" id="dvL" aria-label="Prototype controls">
 <button type="button" class="dv-x" data-dv-close aria-label="Close controls">×</button>
+<a class="dv-back" href="https://homepage-2-0-artifacts.vercel.app/">← All prototypes</a>
 <div class="brandline">
   <span class="eyebrow">iGraal ES · Web prototype · Visitors</span>
   <h1>iGraal Home&nbsp;2.0 · Visitors</h1>
@@ -1816,7 +1820,6 @@ html.dv-open .dv-bubble{opacity:1;background:#160e0b;color:#fff}
 <div class="ctl">
   <span class="ctl-label">Links</span>
   <div class="row2">
-    <a class="btn" href="https://homepage-2-0-artifacts.vercel.app/">← All prototypes</a>
     <a class="btn" href="https://www.figma.com/design/1aemc61JfHKIo6LwIiq8P3/Homepage-2.0-Specs--Web-?node-id=2896-5599" target="_blank" rel="noopener">Figma specs <svg viewBox="0 0 16 16" aria-hidden="true" style="width:12px;height:12px;flex:none"><path d="M6 3h7v7M13 3L6.5 9.5M11 9.5V13H3V5h3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
   <div class="spnote">Figma: Homepage 2.0 Specs (Web) · Overview, all sections.</div>
@@ -1837,6 +1840,7 @@ html.dv-open .dv-bubble{opacity:1;background:#160e0b;color:#fff}
   <div class="tl-hd"><span class="ctl-label">Change notes · Visitors web</span><span class="nct" id="dvNct"></span></div>
   <ul class="tl-list" id="dvTl">
     <li class="day">8 Dec 2026</li>
+    <li>Controls: "All prototypes" back link moved to the top of the panel</li>
     <li>P2 categories: pictograms updated to the final Brand icons from Figma (Homepage 2.0 Specs · Post-test · Category explorer · Pictograms)</li>
     <li>Controls: links back to all Homepage 2.0 prototypes and to the Figma specs (Homepage 2.0 Specs (Web) · Overview)</li>
     <li>View: the page now fills the window like Members Web, without the grey frame around it; Desktop / Mobile switch added (Mobile shows the phone frame)</li>
