@@ -1351,6 +1351,12 @@ html.coll-cat .coll--training,html.coll-cat .coll--pets,html.coll-cat .coll--des
   #ext-sticky .ext-banner:not(.app-banner) .ext-banner__cta:hover{background:#2a201c}
 }
 
+/* v-fig S09 · How iGraal works: white step cards, 16px radius, white number on orange (Figma 12413:4515) */
+.hiw__st{gap:.5rem;min-height:0;padding:1.25rem 1.25rem 1.5rem;border:1px solid #E8E8E8;border-radius:1rem;background:#fff}
+.hiw__b{width:1.5rem;height:1.5rem;font:700 .75rem/1 var(--typography-body-fontfamily);color:#fff}
+.hiw__h{font:500 1.5rem/normal var(--typography-display-fontfamily);color:#160E0B}
+.hiw__p{font:400 .875rem/normal var(--typography-body-fontfamily);color:#555}
+
 </style>
 
 <script>document.documentElement.classList.add('is-loading');setTimeout(function(){document.documentElement.classList.remove('is-loading')},6000)</script>
@@ -1911,6 +1917,7 @@ if(stage){stage.addEventListener('scroll',endChk,{passive:true});addEventListene
 var NOTES=[
  {d:'9 Dec 2026',items:[
  'Sticky banner (desktop): “600+ weekly users” with a people icon instead of the stars and “600.000+ Users”; the Add to Chrome button is dark brown (#160E0B), as in Figma',
+ 'How iGraal works: white step cards with 16 px corners and a light border, white number on the orange dot, 24 px titles, as in Figma',
  'Popular this week · Featured offers: deal cards as in Figma (shorter photo, 64 px shop logo over the photo edge, smaller text, “Ends in …” as a plain grey line at the bottom instead of a black chip on the photo)']},
  {d:'8 Dec 2026',items:[
  'App banner: dark island (#111827) as in the Figma spec; “Get the app” label in normal case; rating reads “25 000+ reviews · 4.6 stars on App Store”',
