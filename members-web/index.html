@@ -1429,10 +1429,22 @@ html.coll-cat .coll--training,html.coll-cat .coll--pets,html.coll-cat .coll--des
 .og-card__spons{text-align:left}
 .og .scroll-next,.og__tabs-fade{display:none}
 }
+/* Promotion top banner (Figma: full-width strip above the navigation, primary/strong) */
+.promo-top{position:relative;z-index:6;display:flex;justify-content:center;min-height:40px;background:#FD5A13;color:#fff;text-decoration:none;box-shadow:0 4px 8px rgba(0,0,0,.03),0 1px 2px rgba(0,0,0,.08);overflow:hidden}
+.promo-top__in{display:flex;align-items:center;justify-content:center;padding:8px 0 8px 32px;min-width:0}
+.promo-top__brand{font:700 14px/20px "Inter",system-ui,sans-serif;white-space:nowrap}
+.promo-top__title{display:flex;align-items:center;gap:8px;padding:0 24px;min-width:0}
+.promo-top__offer,.promo-top__cb{font:400 14px/20px "Inter",system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.promo-top__cb{display:flex;align-items:center;gap:4px;padding-right:8px}
+.promo-top__cb svg,.promo-top__go svg{flex:none}
+.promo-top__go{display:flex;padding:4px}
+@media (max-width:647px){.promo-top__offer{display:none}.promo-top__in{padding-left:16px}.promo-top__title{padding:0 0 0 24px}}
 </style>
 
 <script>document.documentElement.classList.add('is-loading');setTimeout(function(){document.documentElement.classList.remove('is-loading')},6000)</script>
 
+<!-- Promotion top banner (Figma "Promotion top banner") -->
+<a class="promo-top" href="#" aria-label="Michael Kors: discover gift ideas from just €35, plus 11,25% cashback"><span class="promo-top__in"><b class="promo-top__brand">Michael Kors</b><span class="promo-top__title"><span class="promo-top__offer">Discover gift ideas from just €35</span><span class="promo-top__cb"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>11,25% cashback</span><span class="promo-top__go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 18 6-6-6-6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></span></a>
 <header class="header">
   <div class="header__top">
     <div class="header__left">
@@ -1934,6 +1946,7 @@ if(stage){stage.addEventListener('scroll',endChk,{passive:true});addEventListene
 /* change notes: add a line with every published change (listed newest first) */
 var NOTES=[
  {d:'10 Dec 2026',items:[
+ 'Promotion top banner above the header (Michael Kors · gift ideas from €35 + 11,25% cashback), as in Figma; on mobile the offer line is hidden',
  'Grow your piggy bank removed (no longer in the Figma homepage)',
  'Offer grid: category pills in English (Travel, Electronics, Sports, Fashion, Finance, Beauty, Home, Leisure, All categories), as now in Figma',
  'New “Whatever your purchase, there’s cashback available.” offer grid after Our partners: category pills (Top merchants selected) and two rows of shop cards with a next arrow, as in Figma S13',
