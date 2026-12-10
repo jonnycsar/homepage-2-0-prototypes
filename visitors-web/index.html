@@ -1269,6 +1269,15 @@ body.mobile #p1 .btn .hero-arr{width:24px;height:24px;margin-left:8px}
 .ext-meta .users{display:inline-flex;align-items:center;gap:8px;color:#666!important}
 .ext-meta .mi{width:24px;height:24px;flex:none;color:var(--brand-primary);display:inline-flex}
 .ext-meta .mi svg{width:24px;height:24px}
+/* Figma S10 FAQ · Accordion 1.0.0: plus / minus trigger (24px), 24/16 header padding, #E6E6E6 dividers, 6 questions, first one open */
+.faq details{padding:0;border-bottom:1px solid #E6E6E6}
+.faq summary{padding:24px 16px;gap:12px;color:#0D0D0D}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .pm{width:24px;height:24px;flex:none}
+.faq details[open] summary .pm-v{display:none}
+.faq details p{margin:0;padding:8px 16px 24px;color:#0D0D0D}
+.faq details[open] summary{padding-bottom:24px}
+body:not(.mobile) .page > .sec.faq > .box{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;padding:64px;align-content:start}
 </style>
 </head>
 <body class="show-tags">
@@ -1410,7 +1419,7 @@ body.mobile #p1 .btn .hero-arr{width:24px;height:24px;margin-left:8px}
   <span class="spec-tag">P10 · FAQ · fade-in</span>
   <div class="box">
     <h2>Need a hand? <span>We’re here to help.</span></h2>
-    <div><details><summary>What is iGraal and how does it work?<svg class="ico"><use href="#chevron-down"/></svg></summary><p>Answer from the existing homepage FAQ content (unchanged in the test).</p></details><details><summary>Is iGraal free to use?<svg class="ico"><use href="#chevron-down"/></svg></summary><p>Answer from the existing homepage FAQ content (unchanged in the test).</p></details><details><summary>How do I activate cashback on a purchase?<svg class="ico"><use href="#chevron-down"/></svg></summary><p>Answer from the existing homepage FAQ content (unchanged in the test).</p></details><details><summary>How long does it take to receive my cashback?<svg class="ico"><use href="#chevron-down"/></svg></summary><p>Answer from the existing homepage FAQ content (unchanged in the test).</p></details><details><summary>What are iGraal bonuses and how can I earn them?<svg class="ico"><use href="#chevron-down"/></svg></summary><p>Answer from the existing homepage FAQ content (unchanged in the test).</p></details></div>
+    <div><details open><summary>What is iGraal and how does it work?<svg class="pm" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path class="pm-v" d="M12 5v14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary><p>iGraal is a cashback platform that rewards you with money back when you shop online through their partner stores. Simply visit the store via iGraal’s website or app, complete your purchase, and a percentage of your spending will be credited to your iGraal account.</p></details><details><summary>Is iGraal free to use?<svg class="pm" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path class="pm-v" d="M12 5v14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary><p>Answer from the existing homepage FAQ content (unchanged in the test).</p></details><details><summary>How do I activate cashback on a purchase?<svg class="pm" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path class="pm-v" d="M12 5v14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary><p>Answer from the existing homepage FAQ content (unchanged in the test).</p></details><details><summary>How long does it take to receive my cashback?<svg class="pm" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path class="pm-v" d="M12 5v14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary><p>Answer from the existing homepage FAQ content (unchanged in the test).</p></details><details><summary>What are iGraal bonuses and how can I earn them?<svg class="pm" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path class="pm-v" d="M12 5v14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary><p>Answer from the existing homepage FAQ content (unchanged in the test).</p></details><details><summary>How can I withdraw my cashback earnings?<svg class="pm" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path class="pm-v" d="M12 5v14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary><p>Answer from the existing homepage FAQ content (unchanged in the test).</p></details></div>
   </div>
 </section>
 
