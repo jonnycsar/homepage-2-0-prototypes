@@ -1278,6 +1278,11 @@ body.mobile #p1 .btn .hero-arr{width:24px;height:24px;margin-left:8px}
 .faq details p{margin:0;padding:8px 16px 24px;color:#0D0D0D}
 .faq details[open] summary{padding-bottom:24px}
 body:not(.mobile) .page > .sec.faq > .box{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;padding:64px;align-content:start}
+/* Figma S07 social proof (preview): Trustpilot summary left-aligned, reviews as plain text (no card), 4.5-star rows */
+body:not(.mobile) .proof .tp{justify-content:flex-start!important;width:100%;padding:0 48px;gap:24px}
+body:not(.mobile) .proof .tp .sum{align-items:flex-start!important;text-align:left!important}
+.proof .rv{background:none!important;border:0!important;padding:16px 0!important}
+.proof .rv .st i:last-child{background:linear-gradient(90deg,#00B67A 50%,#DCDCE6 50%)}
 </style>
 </head>
 <body class="show-tags">
