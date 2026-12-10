@@ -1241,6 +1241,12 @@ body.nalu.embedded .nalu-badge{display:none}
 @media (prefers-reduced-motion:reduce){ body:not(.force-motion) .e,body:not(.force-motion) .reveal,body:not(.force-motion) .steps li{opacity:1!important;transform:none!important;animation:none!important;transition:none!important} body:not(.force-motion) .list,body:not(.force-motion) .feed,body:not(.force-motion) .mrow{animation:none!important} body:not(.force-motion) .sticky{transition:none!important} }
 body.reduce .e,body.reduce .reveal,body.reduce .steps li,body.reduce .stack .cc.stackin{opacity:1!important;transform:none;translate:none!important;animation:none!important;transition:none!important}
 body.reduce .stack .cc,body.reduce .sticky{transition:none!important} body.reduce .list,body.reduce .feed,body.reduce .mrow{animation:none!important}
+/* Figma S00 header (Header · H1 baseline): warm search field, bold Sign in, Black Friday campaign link in regular red with sale icon */
+body:not(.mobile) .hdr .search{height:40px;max-width:420px;padding:0 8px 0 12px;gap:8px;background:#FDF8F5;border:1px solid #AFAAA8;color:#434653;font:400 14px/32px var(--sans)}
+body:not(.mobile) .hdr .search .ico{width:20px;height:20px;color:#0B0F1E}
+.hdr .navlink{font:700 14px/28px var(--sans);color:#0B0F1E}
+.subnav .bf{color:#CA040F;font-weight:400}
+.subnav .bf .bf-ic{width:16px;height:16px}
 </style>
 </head>
 <body class="show-tags">
@@ -1255,7 +1261,7 @@ body.reduce .stack .cc,body.reduce .sticky{transition:none!important} body.reduc
     <span class="navlink">Sign in</span>
     <a class="btn" href="#">Sign up</a>
   </div>
-  <nav class="subnav" aria-label="Main"><span>Cashback</span><span>Top Promo Codes</span><span>In-Store Coupons <svg class="ico" style="width:18px;height:18px"><use href="#chevron-down"/></svg></span><span>Gift Cards</span><span>Categories <svg class="ico" style="width:18px;height:18px"><use href="#chevron-down"/></svg></span><span>Selection of the Day</span><span>More <svg class="ico" style="width:18px;height:18px"><use href="#chevron-down"/></svg></span><span class="bf">Black Friday</span></nav>
+  <nav class="subnav" aria-label="Main"><span>Cashback</span><span>Top Promo Codes</span><span>In-Store Coupons <svg class="ico" style="width:18px;height:18px"><use href="#chevron-down"/></svg></span><span>Gift Cards</span><span>Categories <svg class="ico" style="width:18px;height:18px"><use href="#chevron-down"/></svg></span><span>Selection of the Day</span><span>More <svg class="ico" style="width:18px;height:18px"><use href="#chevron-down"/></svg></span><span class="bf"><svg class="ico bf-ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 9h.01M15 15h.01M16 8l-8 8M17.9 5c.21.5.6.89 1.1 1.1l1.75.72a2 2 0 0 1 1.08 2.6l-.72 1.75a2 2 0 0 0 0 1.56l.72 1.74a2 2 0 0 1-1.08 2.62l-1.75.72a2 2 0 0 0-1.1 1.1l-.72 1.74a2 2 0 0 1-2.6 1.08l-1.75-.72a2 2 0 0 0-1.55 0l-1.75.72a2 2 0 0 1-2.6-1.08L6.1 19a2 2 0 0 0-1.1-1.1l-1.74-.72a2 2 0 0 1-1.08-2.6l.72-1.75a2 2 0 0 0 0-1.56l-.72-1.74A2 2 0 0 1 3.26 6.8L5 6.1A2 2 0 0 0 6.1 5l.72-1.75a2 2 0 0 1 2.6-1.08l1.74.72a2 2 0 0 0 1.56 0l1.75-.72a2 2 0 0 1 2.6 1.08L17.9 5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Black Friday</span></nav>
   <div class="menu-m"><svg class="ico" style="width:20px;height:20px"><use href="#menu-01"/></svg>Menu</div>
 </header>
 
