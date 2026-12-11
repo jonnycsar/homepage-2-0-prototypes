@@ -2301,7 +2301,7 @@ function dots(sc,after){var d=document.createElement('div');d.className='dots';d
 var lc=document.getElementById('latest-cards'),st=document.getElementById('stage');
 if(lc)dots(lc,lc);if(st)dots(st,st.parentNode.querySelector('.scroll-next:not(.scroll-prev)')||st);
 var sec=document.querySelector('section.latest');if(sec){var mt=document.createElement('p');mt.className='latest__mt';sec.insertBefore(mt,sec.firstChild);
- function title(){var shoop=document.documentElement.getAttribute('data-brand')==='shoop';mt.innerHTML=(sec.classList.contains('latest--new')?'Welcome aboard, ':'Here’s your latest, ')+'<b>Anthony</b>'}
+ function title(){var shoop=document.documentElement.getAttribute('data-brand')==='shoop';var hp=sec.querySelector('.latest__hello p');if(sec.classList.contains('latest--new'))mt.innerHTML='Welcome aboard, <b>Anthony</b>';else mt.textContent=(hp&&hp.textContent)||'Good morning, Anthony'}
  new MutationObserver(title).observe(sec,{attributes:true,attributeFilter:['class']});title()}
 function chev(){if(!lc)return;[].slice.call(lc.querySelectorAll('.status-card__row')).forEach(function(r){if(!r.querySelector('.sc-chev')){var s=document.createElement('span');s.className='sc-chev';s.setAttribute('aria-hidden','true');s.innerHTML='<img src="assets/chevron-right1.svg" alt="">';r.appendChild(s)}})}
 if(lc){new MutationObserver(chev).observe(lc,{childList:true});chev()}
