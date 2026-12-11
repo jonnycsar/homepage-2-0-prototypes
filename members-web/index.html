@@ -1538,6 +1538,70 @@ html.coll-cat .coll--training,html.coll-cat .coll--pets,html.coll-cat .coll--des
   .faq summary{font:700 14px/18px var(--typography-body-fontfamily)!important;padding:24px 0!important}
   .faq p{font:400 14px/20px var(--typography-body-fontfamily)!important;padding:8px 0 24px!important}
 }
+/* Figma mobile 390 sizes (S02–S13): exact px values, independent of the 14 px root */
+@media (max-width:647px){
+  :root,.layout{--grid-margin:16px}
+  .content__wrap>.stack,.content__wrap>.og,.content__wrap>.gcw{margin-top:36px}
+  .content__wrap>.stage-wrap+.stack{margin-top:28px}
+  /* section titles */
+  .stack{gap:16px}
+  .section-title{gap:6px}
+  .section-title h2{font-size:26px!important;line-height:36px!important}
+  .section-title p,.og__title p{font-size:14px!important;line-height:22px!important}
+  .og__title h2{font-size:24px!important;line-height:36px!important}
+  /* S02 categories */
+  .cats{gap:8px!important;padding:16px 16px 16px 0!important}
+  .cat{width:80px!important;gap:6px!important;padding:10px 0 0!important}
+  .cat__box{width:80px!important;height:80px!important;border-radius:24px!important}
+  .cat__icon{width:66px!important;height:66px!important}
+  .cat__label{font:500 14px/1.24 var(--typography-body-fontfamily)!important;letter-spacing:-.308px!important;color:#4D4D4D!important}
+  /* S04 favourites + S06 partners: 160 px shop cards with 64 px logos */
+  #favs,#partners{gap:12px}
+  #favs .shop,#partners .shop{width:160px!important;min-height:0!important;padding:16px!important;border-radius:16px!important;gap:0!important}
+  #favs .shop__logo,#partners .shop__logo{width:64px!important;height:64px!important;border-radius:14px!important;margin-bottom:12px!important}
+  #favs .shop__logo img,#partners .shop__logo img{width:100%!important;height:100%!important}
+  #favs .shop__name,#partners .shop__name{font:400 14px/20px var(--typography-body-fontfamily)!important}
+  #favs .shop__rate,#partners .shop__rate{font:700 16px/24px var(--typography-body-fontfamily)!important}
+  #favs .shop__was,#partners .shop__was{font:400 12px/16px var(--typography-body-fontfamily)!important;color:#666!important}
+  #partners .shop__spons{font:400 12px/16px var(--typography-body-fontfamily)!important;color:#666!important;margin-top:12px!important}
+  /* S13 offer grid cards: 180 × 184, 64 px logo */
+  .og-card{width:180px!important;min-height:184px;padding:16px!important;gap:12px!important}
+  .og-card__logo{width:64px!important;height:64px!important;border-radius:14px!important}
+  /* S07 collections */
+  .coll{padding:20px 0 20px 20px!important;border-radius:24px!important;gap:16px!important}
+  .coll__intro{padding-right:20px!important;gap:12px!important}
+  .coll__intro h3{font-size:26px!important;line-height:32px!important}
+  .coll__intro .coll__ill{width:64px!important;height:64px!important}
+  .coll__intro .coll__ill:not(.coll__ill--parts) img{width:100%!important;height:100%!important}
+  .coll__intro h3 br{display:inline!important}
+  .coll .tile{width:160px!important;min-height:196px!important;padding:16px!important;border-radius:16px!important;gap:0!important;align-items:flex-start!important;text-align:left!important}
+  .coll .tile .logo{width:64px!important;height:64px!important;border-radius:14px!important;margin-bottom:12px!important}
+  .coll .tile__name{font:400 14px/20px var(--typography-body-fontfamily)!important}
+  .coll .tile__rate{font:700 16px/24px var(--typography-body-fontfamily)!important}
+  .coll .tile__spons{font:400 12px/16px var(--typography-body-fontfamily)!important;margin-top:auto!important}
+  .season__content{left:24px!important;right:24px!important;bottom:24px!important;gap:10px!important}
+  .season__title{font-size:24px!important;line-height:32px!important}
+  .season__sub{font-size:12px!important;line-height:16px!important}
+  .season .sl,.season .sl .logo{width:40px!important;height:40px!important}
+  .season__more{font:700 14px/20px var(--typography-body-fontfamily)!important}
+  .season__cta{height:40px!important;padding:0 24px!important;font:700 14px/28px var(--typography-body-fontfamily)!important}
+  .og__tab{height:48px!important;padding:0 16px 0 12px!important;font-size:15px!important}
+  .latest__mt{font-size:24px!important;line-height:32px!important;padding:0 16px!important}
+  .deal{width:250px!important}
+  .deal__logo{width:64px!important;height:64px!important;border-radius:14px!important}
+  /* S08 gift cards */
+  .gcw{padding:24px 0 24px 20px!important;border-radius:24px!important}
+  .gcw h2{font-size:30px!important;line-height:32px!important;color:#5B2A86!important}
+  .gcw__ill{width:80px!important;height:80px!important}
+  /* S09 how iGraal works */
+  .hiw__row{gap:12px!important}
+  .hiw__st{gap:8px!important;padding:20px 20px 24px!important;border:1px solid #E8E8E8!important;border-radius:16px!important;background:#fff!important}
+  .hiw__b{width:24px!important;height:24px!important;font-size:12px!important}
+  .hiw__h{font-size:24px!important;line-height:normal!important}
+  .hiw__p{font-size:14px!important;line-height:normal!important;color:#555!important}
+  /* S03 stage slides 326 × 364 */
+  .stage>.offer{width:326px!important;border-radius:24px!important}
+}
 </style>
 
 <script>document.documentElement.classList.add('is-loading');setTimeout(function(){document.documentElement.classList.remove('is-loading')},6000)</script>
