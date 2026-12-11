@@ -1529,6 +1529,15 @@ html.coll-cat .coll--training,html.coll-cat .coll--pets,html.coll-cat .coll--des
 }
 /* Figma S01 desktop: status cards are 145 px tall (20/20/18 padding, 16 px gap) */
 @media (min-width:648px){.latest.latest--hab{padding-top:24px!important;padding-bottom:24px!important}.latest--hab .latest__cards{padding-top:8px!important;padding-bottom:8px!important}.latest--hab .status-card:not(.sc-compact){height:145px!important;min-height:0!important;padding:20px 20px 18px!important;gap:16px!important;justify-content:flex-start!important}}
+/* Figma S12 FAQ mobile: edge-to-edge island, one-colour title */
+@media (max-width:647px){
+  .content__wrap>.faq-island{margin-top:-12px}
+  .faq-island{margin-left:calc(-1 * var(--grid-margin))!important;margin-right:calc(-1 * var(--grid-margin))!important;padding:64px!important;gap:64px!important;border-radius:32px!important}
+  .faq-island__title{font-size:28px!important;line-height:36px!important;color:#431501!important}
+  .faq-island__title .accent{color:inherit!important}
+  .faq summary{font:700 14px/18px var(--typography-body-fontfamily)!important;padding:24px 0!important}
+  .faq p{font:400 14px/20px var(--typography-body-fontfamily)!important;padding:8px 0 24px!important}
+}
 </style>
 
 <script>document.documentElement.classList.add('is-loading');setTimeout(function(){document.documentElement.classList.remove('is-loading')},6000)</script>
