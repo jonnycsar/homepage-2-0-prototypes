@@ -551,14 +551,13 @@ body.mobile .faq .box{grid-template-columns:1fr;padding:32px 20px;gap:24px}
 body.mobile .footer .box{grid-template-columns:1fr;padding:32px 20px}
 
 /* ---------- PX Sticky sign-up banner (desktop + mobile) ---------- */
-.sticky{position:fixed;left:50%;bottom:24px;z-index:15;width:720px;max-width:calc(100% - 28px);background:#fff;color:var(--content-default);border-radius:16px;padding:20px 32px;display:flex;align-items:center;justify-content:space-between;gap:40px;box-shadow:0 4px 14px rgba(0,0,0,.12);
+.sticky{position:fixed;left:50%;bottom:24px;z-index:15;width:720px;max-width:calc(100% - 28px);background:#fff;color:var(--content-default);border-radius:16px;padding:24px 32px;display:flex;align-items:center;justify-content:space-between;gap:40px;box-shadow:0 7px 11px rgba(0,0,0,.03),0 5px 5px rgba(0,0,0,.08);
   opacity:0;transform:translate(-50%,calc(100% + 24px));pointer-events:none;transition:transform 300ms var(--ease-out),opacity 300ms var(--ease-out)}
 .sticky.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
-.sticky .ov{display:block;font:700 14px/20px var(--sans);color:#000} .sticky .tt{display:block;font:500 24px/32px var(--serif);color:#160E0B}
-.sticky .btn{background:#160E0B;border-color:#160E0B;font-size:14px;line-height:21px;padding:10px 24px}
+.sticky .ov{display:block;font:700 14px/20px var(--sans);color:#000} .sticky .tt{display:block;margin-top:4px;font:500 24px/32px var(--serif);color:#160E0B}
+.sticky .btn{background:#160E0B;border-color:#160E0B;font-size:14px;line-height:28px;padding:10px 24px}
 .page{padding-bottom:120px}
-body.mobile .sticky{width:362px;bottom:calc(16px + env(safe-area-inset-bottom,0px));padding:15px 25px;gap:16px}
-body.mobile .sticky .ov{font-size:10px;line-height:12px} body.mobile .sticky .tt{font-size:16.93px;line-height:18.8px;max-width:172px;margin-top:3px}
+body.mobile .sticky{width:358px;bottom:calc(16px + env(safe-area-inset-bottom,0px));padding:16px;gap:16px}
 body.mobile .page{padding-bottom:108px}
 
 /* ---------- Edge-to-edge section cards (N26-style) — desktop ---------- */
