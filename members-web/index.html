@@ -930,6 +930,8 @@ html.howto-open,html.howto-open body{overflow:hidden}
 @media (min-width:648px){.latest .status-card.sc-compact{width:20.5rem}}
 .sc-compact .scc-tile{flex:none;width:64px;height:64px;border-radius:12px;background:#F3F2F1;border:.25px solid #fff;display:grid;place-items:center}
 .sc-compact .scc-tile img{width:50px;height:50px;object-fit:contain}
+.sc-compact .scc-logo{flex:none;width:64px;height:64px;border-radius:16px;overflow:hidden}
+.sc-compact .scc-logo img{width:100%;height:100%;display:block;object-fit:cover}
 .sc-compact .scc-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
 .sc-compact .scc-t{font:700 14px/20px var(--typography-body-fontfamily);color:#0D0D0D}
 .sc-compact .scc-s{font:400 12px/16px var(--typography-body-fontfamily);color:#666}
@@ -1862,16 +1864,16 @@ function live(){var c=(sp.extra||[]).slice();if(sp.cash==='pending'&&c.indexOf('
  if((sp.bonus==='waiting'||sp.bonus==='unlocking')&&!sp.expired)c.push('bonus');if(sp.bonus==='unlocked')c.push('bonus');if(ckLive())c.push('checklist');if(sp.seg==='new'&&sp.cash==='none'&&!sp.expired&&c.length<3)c.push('first');if(sp.seg==='new'&&!sp.expired&&c.length<4)c.push('getapp');
  var tier=function(k){return k==='engage'||k==='refer'?3:PRIO[k]<=1?PRIO[k]:2},rk=function(k){return k===sp.recent?0:1};
  c.sort(function(a,b){return tier(a)-tier(b)||rk(a)-rk(b)||PRIO[a]-PRIO[b]});if(sp.seg==='hab'&&c.indexOf('getapp')<0)c.splice(Math.min(1,c.length),0,'getapp');if(sp.seg==='hab'&&c.indexOf('promo')<0){c.splice(Math.min(2,c.length),0,'promo')}
- if(sp.k==='h-month')c=['cfav','csafari','cplay'].concat(c);return c}
+ if(sp.k==='h-month')c=['cfav','cpend','cplay','csafari'].concat(c);return c}
 /* compact Spotlight cards (Figma S01 · Spotlight · Onboarding checklist): 64 px tile, title, line, chevron */
-var COMPACT={cfav:['magnific-remove-the-text-from-the-tag443371.png','Pick your favourite brands','Step 2 of 3 · Never miss cashback'],csafari:['highlight-icon-i-graal-telecom-and-internet.png','Add the Safari extension','Never miss cashback while you shop in Safari'],cplay:['cat-play.webp','Discover iGraal Play','Play daily, win bonus cashback']};
+var COMPACT={cfav:['magnific-remove-the-text-from-the-tag443371.png','Pick your favourite brands','Step 2 of 3 · Never miss cashback'],csafari:['highlight-icon-i-graal-telecom-and-internet.png','Add the Safari extension','Never miss cashback while you shop in Safari'],cplay:['cat-play.webp','Discover iGraal Play','Play daily, win bonus cashback'],cpend:['logo-airbnb.svg','€7,34 cashback tracked','We’ll let you know once confirmed',1]};
 var A='assets/';
 function tile(src){return '<span class="sc-tile"><img src="'+A+src+'" alt=""></span>'}
 function logo(src,alt,badge,border){return '<span class="sc-lead'+(border?' sc-lead--border':'')+'"><img src="'+A+src+'" alt="'+alt+'">'+(badge==='ok'?'<span class="sc-badge sc-badge--ok">✓</span>':badge==='warn'?'<span class="sc-badge">!</span>':'')+'</span>'}
 function ring(){var p=Math.round((nDone()+1)/(N+1)*100),full=nDone()>=N,r=22;return '<span class="sc-ring"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><circle class="tr" cx="24" cy="24" r="'+r+'" fill="none" stroke-width="4"/><circle class="pr" cx="24" cy="24" r="'+r+'" fill="none" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="'+(full?100:p)+' 100"/></svg><b>'+(full?'✓':(nDone()+1)+'/'+(N+1))+'</b></span>'}
 function card(k,lead,ti,su,verb,foot){var tail=PILL[k]?'<span class="sc-cta">'+verb+'</span>':'<span class="sc-go" aria-hidden="true"><img src="'+A+'chevron-right1.svg" alt=""></span>';
  return '<a class="status-card" href="#" data-card="'+k+'" aria-label="'+ti+'. '+su+'. '+verb+'"><div class="status-card__row">'+lead+'<div class="status-card__text">\n<p class="card__title">'+ti+'</p><p class="card__sub'+(k==='bonus'||k==='nottracked'?' card__sub--spot':'')+'">'+su+'</p></div></div>'+(foot||'<div class="sc-foot"><span></span>'+tail+'</div>')+'</a>'}
-function html(k){  if(COMPACT[k]){var q=COMPACT[k];return '<a class="status-card sc-compact" href="#" data-card="'+k+'" aria-label="'+q[1]+'. '+q[2]+'"><span class="scc-tile"><img src="'+A+q[0]+'" alt=""></span><span class="scc-text"><span class="scc-t">'+q[1]+'</span><span class="scc-s">'+q[2]+'</span></span><img class="scc-go" src="'+A+'chevron-right.svg" alt="" width="24" height="24"></a>'}
+function html(k){  if(COMPACT[k]){var q=COMPACT[k];return '<a class="status-card sc-compact" href="#" data-card="'+k+'" aria-label="'+q[1]+'. '+q[2]+'">'+(q[3]?'<span class="scc-logo"><img src="'+A+q[0]+'" alt=""></span>':'<span class="scc-tile"><img src="'+A+q[0]+'" alt=""></span>')+'<span class="scc-text"><span class="scc-t">'+q[1]+'</span><span class="scc-s">'+q[2]+'</span></span><img class="scc-go" src="'+A+'chevron-right.svg" alt="" width="24" height="24"></a>'}
   if(k==='promo')return card(k,'<span class="sc-tile"><img src="'+A+'cat-referral.webp" alt=""></span>','20€ for 4 purchases','Weekly challenge: Shop at any partner by 30 Nov','Shop now').replace('<a class="status-card"','<a class="status-card status-card--start"');
   if(k==='getapp'&&sp.seg==='hab'){var d0=sp.done;sp.done=['fav','ext'];var gs=card('checklist',ring(),'Maximise your earnings','1 step left: Download the app and get cashback wherever you go.','Get the app');sp.done=d0;return gs.replace('<a class="status-card"','<a class="status-card status-card--start"')}
   if(k==='getapp')return card(k,tile('highlight-icon-i-graal-telecom-and-internet.png'),'Get the iGraal app','Cashback and boost alerts wherever you shop','Get the app');  if(k==='first')return card(k,tile('highlight-icon-i-graal-multicategory.png'),'Earn on your first order','Up to 12% back at Zalando, HelloFresh and more','Explore');
