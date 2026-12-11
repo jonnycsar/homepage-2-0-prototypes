@@ -1455,6 +1455,26 @@ html.coll-cat .coll--training,html.coll-cat .coll--pets,html.coll-cat .coll--des
 .gsc{height:auto!important}
 .gsc__rate{flex:none!important}
 @media (max-width:647px){.gcw__all{height:2.5rem!important;padding:0 1.5rem!important;border:1px solid #160E0B!important;background:transparent!important;color:#160E0B!important;font:600 14px/18px var(--typography-body-fontfamily)!important}.gcw__all:hover{background:rgba(255,255,255,.6)!important}}
+/* v-fig 11 Dec · S07 collections (Figma 12413:3709 / mobile 14909:64972): desktop shop cards are 300 x 108 horizontal cards in two rows (64 px logo, name, rate, 'instead of', 'Sponsored' as plain grey text bottom-right); mobile keeps the vertical cards with plain 'Sponsored' and an outlined 'See all' pill instead of 'Discover offers' */
+.coll .tile__spons{padding:0!important;background:none!important;border-radius:0!important;font:400 12px/16px var(--typography-body-fontfamily)!important;color:#666!important;letter-spacing:0!important}
+@media (min-width:648px){
+  .coll .coll__shops{display:grid!important;grid-template-columns:none!important;grid-template-rows:repeat(2,108px)!important;grid-auto-flow:column!important;grid-auto-columns:300px!important;gap:12px!important;overflow-x:auto}
+  .coll .coll__shops .tile{display:grid!important;grid-template-columns:64px minmax(0,1fr)!important;grid-template-rows:20px 24px 16px minmax(0,1fr)!important;column-gap:16px!important;row-gap:0!important;align-content:stretch!important;align-items:start;justify-items:stretch;width:300px!important;height:108px!important;min-height:0!important;padding:16px!important;border:0!important;border-radius:16px!important;text-align:left}
+  .coll .coll__shops .tile .logo{grid-column:1;grid-row:1/-1!important;align-self:center;width:64px!important;height:64px!important;border-radius:14px!important;margin:0!important}
+  .coll .coll__shops .tile .logo::after{box-shadow:inset 0 0 0 1px #E6E6E6!important}
+  .coll .coll__shops .tile__rl{display:contents!important}
+  .coll .coll__shops .tile__name{grid-column:2;grid-row:1;font:400 14px/20px var(--typography-body-fontfamily)!important;color:#0D0D0D!important;margin:0!important}
+  .coll .coll__shops .tile__rate{grid-column:2;grid-row:2;font:700 16px/24px var(--typography-body-fontfamily)!important;color:#0D0D0D!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .coll .coll__shops .tile__was{grid-column:2;grid-row:3;font:400 12px/16px var(--typography-body-fontfamily)!important;color:#666!important;white-space:nowrap}
+  .coll .coll__shops .tile__spons{grid-column:2;grid-row:4;justify-self:end!important;align-self:end;margin:0!important}
+}
+@media (max-width:647px){
+  .coll .coll__cta{display:none!important}
+  .coll .coll__intro .link-btn--inline{display:inline-flex!important;align-items:center;justify-self:start;height:40px;padding:0 24px;border:1px solid #160E0B;border-radius:9999px;font:600 14px/18px var(--typography-body-fontfamily);color:#160E0B;background:transparent}
+  .coll .coll__intro .link-btn--inline img{display:none}
+}
+/* FlexiSpot text logo: white 'F' on #111 tile, as in Figma */
+.coll .tile .logo--text{display:flex!important;align-items:center;justify-content:center;background:#111!important;color:#fff!important;font:700 16px/1 var(--typography-body-fontfamily)!important}
 </style>
 
 <script>document.documentElement.classList.add('is-loading');setTimeout(function(){document.documentElement.classList.remove('is-loading')},6000)</script>
