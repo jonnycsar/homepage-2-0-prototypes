@@ -932,6 +932,9 @@ html.howto-open,html.howto-open body{overflow:hidden}
 .sc-compact .scc-tile img{width:50px;height:50px;object-fit:contain}
 .sc-compact .scc-logo{flex:none;width:64px;height:64px;border-radius:16px;overflow:hidden}
 .sc-compact .scc-logo img{width:100%;height:100%;display:block;object-fit:cover}
+/* Spotlight compact cards: one height, and pictograms fill the same 64 px box as the retailer logo */
+.latest .status-card.sc-compact{height:96px!important;min-height:0!important;box-sizing:border-box}
+.sc-compact .scc-tile img{width:64px;height:64px;object-fit:contain}
 .sc-compact .scc-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
 .sc-compact .scc-t{font:700 14px/20px var(--typography-body-fontfamily);color:#0D0D0D}
 .sc-compact .scc-s{font:400 12px/16px var(--typography-body-fontfamily);color:#666}
@@ -1952,7 +1955,7 @@ function live(){var c=(sp.extra||[]).slice();if(sp.cash==='pending'&&c.indexOf('
  if((sp.bonus==='waiting'||sp.bonus==='unlocking')&&!sp.expired)c.push('bonus');if(sp.bonus==='unlocked')c.push('bonus');if(ckLive())c.push('checklist');if(sp.seg==='new'&&sp.cash==='none'&&!sp.expired&&c.length<3)c.push('first');if(sp.seg==='new'&&!sp.expired&&c.length<4)c.push('getapp');
  var tier=function(k){return k==='engage'||k==='refer'?3:PRIO[k]<=1?PRIO[k]:2},rk=function(k){return k===sp.recent?0:1};
  c.sort(function(a,b){return tier(a)-tier(b)||rk(a)-rk(b)||PRIO[a]-PRIO[b]});if(sp.seg==='hab'&&c.indexOf('getapp')<0)c.splice(Math.min(1,c.length),0,'getapp');if(sp.seg==='hab'&&c.indexOf('promo')<0){c.splice(Math.min(2,c.length),0,'promo')}
- if(sp.k==='h-month')c=['cfav','cpend','cplay','csafari'].concat(c);return c}
+ if(sp.k==='h-month')c=['cfav','cpend','cplay','csafari'];return c}
 /* compact Spotlight cards (Figma S01 · Spotlight · Onboarding checklist): 64 px tile, title, line, chevron */
 var COMPACT={cfav:['magnific-remove-the-text-from-the-tag443371.png','Pick your favourite brands','Step 2 of 3 · Never miss cashback'],csafari:['highlight-icon-i-graal-telecom-and-internet.png','Add the Safari extension','Never miss cashback while you shop in Safari'],cplay:['cat-play.webp','Discover iGraal Play','Play daily, win bonus cashback'],cpend:['logo-airbnb.svg','€7,34 cashback tracked','We’ll let you know once confirmed',1]};
 var A='assets/';
