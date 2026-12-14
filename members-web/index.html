@@ -566,6 +566,8 @@ html.dv-open .cats-wrap .cat--ctl .cat__box{box-shadow:0 0 0 2px var(--primary-s
 /* ---------- v8: Grow your piggy bank ---------- */
 .piggy{display:flex;flex-direction:column;gap:var(--dim-l)}
 .piggy>.offer{width:100%}
+/* mobile: Grow your piggy bank is not shown (Figma mobile frame 14909:62636, 10 Dec) */
+@media (max-width:647px){.piggy-sec{display:none!important}}
 
 /* ---------- v9: gift cards · Cashback, instantly (P16) ---------- */
 .gcw{position:relative;display:grid;grid-template-columns:16rem 1fr;gap:var(--dim-2xl);align-items:center;padding:var(--dim-2xl) var(--dim-3xl);border-radius:var(--radius-xl);background:#F2EBF5;color:#5B2871}
