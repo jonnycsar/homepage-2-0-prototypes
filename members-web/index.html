@@ -1398,6 +1398,8 @@ html.coll-cat .coll--training,html.coll-cat .coll--pets,html.coll-cat .coll--des
 .season__more{margin-left:0;font:700 .875rem/1.25rem var(--typography-body-fontfamily);color:rgba(255,255,255,.86)}
 .season__cta{height:2.5rem;padding:0 1.5rem;border:1px solid #160E0B;background:#fff;color:#0D0D0D;font:700 .875rem/1.75rem var(--typography-body-fontfamily)}
 @media (min-width:1200px){.season{aspect-ratio:auto;height:21.125rem;max-height:none;border-radius:1.5rem}}
+/* v71 · mobile stage: keep the rounded corners at the bottom (the backdrop blur was painting past the border radius) */
+@media (max-width:647px){.stage-wrap .stage>.offer{clip-path:inset(0 round 1.75rem);-webkit-clip-path:inset(0 round 1.75rem);isolation:isolate;-webkit-mask-image:-webkit-radial-gradient(white,black);transform:translateZ(0)}.stage-wrap .stage>.offer>.offer__bg,.stage-wrap .stage>.offer>.offer__grad,.stage-wrap .stage>.offer>.offer__grad::after{border-radius:inherit}}
 </style>
 
 <script>document.documentElement.classList.add('is-loading');setTimeout(function(){document.documentElement.classList.remove('is-loading')},6000)</script>
