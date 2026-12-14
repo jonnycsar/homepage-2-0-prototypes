@@ -926,7 +926,7 @@ html.howto-open,html.howto-open body{overflow:hidden}
 /* ---------- v32: Status · habitual cards keep their bottom padding ---------- */
 .latest--hab .status-card{height:auto;min-height:9.0625rem;padding-bottom:1.625rem}
 /* S01 · compact Spotlight card (onboarding checklist) */
-.latest .status-card.sc-compact{flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;height:auto;min-height:0;padding:16px;border-radius:16px;background:#FCFCFC;box-shadow:0 4px 6px rgba(22,14,11,.05),0 1px 1px rgba(22,14,11,.04);align-self:center}
+.latest .status-card.sc-compact{flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;height:auto;min-height:0;padding:16px;border-radius:16px;background:#FCFCFC;box-shadow:0 4px 6px rgba(22,14,11,.05),0 1px 1px rgba(22,14,11,.04);align-self:stretch}
 @media (min-width:648px){.latest .status-card.sc-compact{width:20.5rem}}
 .sc-compact .scc-tile{flex:none;width:64px;height:64px;border-radius:12px;background:#F3F2F1;border:.25px solid #fff;display:grid;place-items:center}
 .sc-compact .scc-tile img{width:50px;height:50px;object-fit:contain}
@@ -1764,7 +1764,7 @@ function live(){var c=(sp.extra||[]).slice();if(sp.cash==='pending'&&c.indexOf('
  if((sp.bonus==='waiting'||sp.bonus==='unlocking')&&!sp.expired)c.push('bonus');if(sp.bonus==='unlocked')c.push('bonus');if(ckLive())c.push('checklist');if(sp.seg==='new'&&sp.cash==='none'&&!sp.expired&&c.length<3)c.push('first');if(sp.seg==='new'&&!sp.expired&&c.length<4)c.push('getapp');
  var tier=function(k){return k==='engage'||k==='refer'?3:PRIO[k]<=1?PRIO[k]:2},rk=function(k){return k===sp.recent?0:1};
  c.sort(function(a,b){return tier(a)-tier(b)||rk(a)-rk(b)||PRIO[a]-PRIO[b]});if(sp.seg==='hab'&&c.indexOf('getapp')<0)c.splice(Math.min(1,c.length),0,'getapp');if(sp.seg==='hab'&&c.indexOf('promo')<0){c.splice(Math.min(2,c.length),0,'promo')}
- if(sp.k==='h-month')c=['cfav','csafari','cplay'].concat(c);return c}
+ if(sp.k==='h-month')c=['cfav','csafari','cplay'];return c}
 /* compact Spotlight cards (Figma S01 · Spotlight · Onboarding checklist): 64 px tile, title, line, chevron */
 var COMPACT={cfav:['magnific-remove-the-text-from-the-tag443371.png','Pick your favourite brands','Step 2 of 3 · Never miss cashback'],csafari:['highlight-icon-i-graal-telecom-and-internet.png','Add the Safari extension','Never miss cashback while you shop in Safari'],cplay:['cat-play.webp','Discover iGraal Play','Play daily, win bonus cashback']};
 var A='assets/';
@@ -1824,8 +1824,11 @@ window.HLview=setView;
 var dvT;addEventListener('storage',function(e){if(!document.documentElement.classList.contains('is-embed'))return;if(!/^hp2w-(brand|seg|stage)$/.test(e.key||'')||!window.__dvSync)return;clearTimeout(dvT);dvT=setTimeout(function(){window.__dvFollow=1;try{window.__dvSync()}finally{window.__dvFollow=0}},60)});
 })();</script>
 <script>(function(){var box=document.getElementById('latest-cards');if(!box)return;var sec=box.closest('.latest');
-function chk(){sec.classList.toggle('latest--few',box.querySelectorAll('.status-card').length<=2)}
-new MutationObserver(chk).observe(box,{childList:true});chk();})();</script>
+function chk(){var cs=box.querySelectorAll('.status-card'),n=cs.length,few=n<=2;
+ /* 3 compact cards (Spotlight · Onboarding checklist) count as "few" when they all fit: no scroll arrow, no fade */
+ if(!few&&n<=3&&box.querySelector('.sc-compact')&&innerWidth>=1200){var w=0;cs.forEach(function(c){w+=c.getBoundingClientRect().width});w+=(n-1)*parseFloat(getComputedStyle(box).columnGap||16);few=w<=box.clientWidth-parseFloat(getComputedStyle(box).paddingLeft||0)}
+ sec.classList.toggle('latest--few',few)}
+new MutationObserver(chk).observe(box,{childList:true});addEventListener('resize',chk);chk();})();</script>
 <aside class="dv dv-l" id="dvL" aria-label="Prototype controls" aria-hidden="true">
 <button type="button" class="dv-x" data-dv-close aria-label="Close controls">×</button>
 <div class="brandline">
