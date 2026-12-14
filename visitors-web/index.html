@@ -1027,6 +1027,8 @@ body.mobile #p2 .p2-cta{margin:24px auto 0;display:inline-flex}
 
 /* ===== Second test (post-test adjustments) · synced from Figma "Homepage · With hypotheses (H1–H5)" ===== */
 body.v-w .hero .box{background:#FB6001!important;border-radius:32px 32px 0 0!important}
+/* Phones (14 Dec): reserve room under the copy so the girl's head always sits below the button (Figma 11615:17647). The photo is bottom-anchored and her hair starts ~1.02 × card width above the bottom, so the card is at least copy + 103cqw + 24px tall. */
+@media (max-width:599px){ body.v-w.mobile .hero .box::after{content:"";display:block;flex:0 0 calc(103cqw + 24px);pointer-events:none} }
 #p1 .trustbar{display:flex;align-items:center;justify-content:center;gap:12px;height:76px;background:#fff;border-radius:0 0 32px 32px;margin:0 auto;max-width:1296px;color:#0B0F1E;font:700 20px/28px var(--sans);border:1px solid var(--colors-neutral-90);border-top:0}
 #p1 .trustbar .tb-t{font-weight:400}
 #p1 .trustbar .tb-stars{display:inline-flex;gap:3px}
