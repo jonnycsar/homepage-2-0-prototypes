@@ -1460,11 +1460,30 @@ html.coll-cat .coll--training,html.coll-cat .coll--pets,html.coll-cat .coll--des
 @media (min-width:1200px){.season{aspect-ratio:auto;height:21.125rem;max-height:none;border-radius:1.5rem}}
 /* v71 · mobile stage: keep the rounded corners at the bottom (the backdrop blur was painting past the border radius) */
 @media (max-width:647px){.stage-wrap .stage>.offer{clip-path:inset(0 round 1.75rem);-webkit-clip-path:inset(0 round 1.75rem);isolation:isolate;-webkit-mask-image:-webkit-radial-gradient(white,black);transform:translateZ(0)}.stage-wrap .stage>.offer>.offer__bg,.stage-wrap .stage>.offer>.offer__grad,.stage-wrap .stage>.offer>.offer__grad::after{border-radius:inherit}}
+/* v72 · Promotion top banner (sticky, above the header) · Figma 15389:74066 (desktop) / 15389:74086 (mobile) */
+:root{--promo-top-h:2.5rem;--header-height:9.75rem}
+.promo-top{display:flex;align-items:center;justify-content:center;height:var(--promo-top-h);padding:.5rem 0 .5rem 2rem;background:var(--primary-strong-background,#FD5A13);color:#fff;text-decoration:none;font:400 .875rem/1.25rem "Inter",system-ui,-apple-system,sans-serif;white-space:nowrap;overflow:hidden}
+.promo-top:hover .promo-top__desc,.promo-top:focus-visible .promo-top__desc{text-decoration:underline}
+.promo-top:focus-visible{outline:2px solid #0D0D0D;outline-offset:-2px}
+.promo-top__merchant{font-weight:700}
+.promo-top__title{display:flex;align-items:center;gap:.5rem;padding:0 1.5rem;min-width:0}
+.promo-top__cb{display:inline-flex;align-items:center;gap:.25rem;padding-right:.5rem}
+.promo-top__go{display:inline-flex;padding:.25rem}
+.promo-top svg{flex:none}
+@media (max-width:647px){.promo-top{padding:.5rem 1rem}.promo-top__desc{display:none}.promo-top__title{padding:0 0 0 1rem}.promo-top__cb{min-width:0;overflow:hidden}.promo-top__cb span{overflow:hidden;text-overflow:ellipsis}}
 </style>
 
 <script>document.documentElement.classList.add('is-loading');setTimeout(function(){document.documentElement.classList.remove('is-loading')},6000)</script>
 
 <header class="header">
+  <a class="promo-top" href="#" aria-label="Michael Kors: discover gift ideas from just €35, plus 11,25% cashback">
+    <span class="promo-top__merchant">Michael Kors</span>
+    <span class="promo-top__title">
+      <span class="promo-top__desc">Discover gift ideas from just €35</span>
+      <span class="promo-top__cb"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>11,25% cashback</span></span>
+      <span class="promo-top__go"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </span>
+  </a>
   <div class="header__top">
     <div class="header__left">
       <a class="header__logo" href="#" aria-label="iGraal home"><img src="assets/logo-vector.svg" alt="iGraal" width="124" height="36"></a>
