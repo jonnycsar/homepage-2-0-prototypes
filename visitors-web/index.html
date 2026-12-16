@@ -1330,7 +1330,7 @@ body.mobile .promo-top__title{padding:0 0 0 16px}
 body.mobile .promo-top__cb{min-width:0;overflow:hidden}
 body.mobile .promo-top__cb span{overflow:hidden;text-overflow:ellipsis}
 /* header is 40px taller now: keep the hero fitting the screen (desktop 133 → 173, mobile 97 → 137) */
-:root{--sec-h:max(520px, calc((100svh - 173px) * 0.8))}
+:root{--sec-h:min(700px, max(520px, calc((100svh - 173px) * 0.8)))}
 body.mobile .hero .box{min-height:max(460px, calc((100svh - 137px) * 0.8 - 16px))!important}
 @media (max-width:599px){ body.mobile .hero .box{min-height:max(460px, calc((100svh - 137px) * 1.05 - 16px))!important} }
 </style>
