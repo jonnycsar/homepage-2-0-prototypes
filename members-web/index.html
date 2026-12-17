@@ -1626,6 +1626,8 @@ html.coll-cat .coll--training,html.coll-cat .coll--pets,html.coll-cat .coll--des
 @media (max-width:647px){.cat__tag{background:var(--tertiary-base-background)!important;color:var(--tertiary-base-foreground)!important}}
 /* Figma sync 17 Dec · Two-layer retailer logos (JD Sports, Myprotein, IKEA, MediaMarkt, Notino, Tiendanimal, Decathlon, Uber Eats): the mark scales with the tile and stays centred in its 60% frame, as in Figma (it used to keep its 24 px export size, so on 64 px tiles it sat small in the top-left corner, and on mobile collections it was stretched) */
 .logo .logo__frame>img{inset:0!important;width:100%!important;height:100%!important;max-width:none;object-fit:contain;border-radius:0!important}
+/* Figma sync 17 Dec evening · Popular this week collections on phones (Figma S07 mobile "Title row"): the title is 242 px wide and the 64 px illustration sits 12 px to its right, top-aligned with the title, at the same spot in every collection */
+@media (max-width:647px){.coll .coll__intro{align-self:stretch;justify-self:stretch;width:auto!important;grid-template-columns:242px 64px!important;column-gap:12px!important;align-items:start!important}.coll .coll__intro .coll__ill{grid-row:1!important;align-self:start!important}}
 </style>
 
 <script>document.documentElement.classList.add('is-loading');setTimeout(function(){document.documentElement.classList.remove('is-loading')},6000)</script>
