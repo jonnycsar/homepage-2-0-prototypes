@@ -1517,6 +1517,48 @@ html.coll-cat .coll--training,html.coll-cat .coll--pets,html.coll-cat .coll--des
 .deal__body .deal__foot .deal__ends{display:block;margin:0;padding:0;flex:1;min-width:0;font:400 .75rem/1rem var(--typography-body-fontfamily);color:#666;background:none;text-transform:none;letter-spacing:0}
 .deal__spons{flex:none;font:400 .75rem/1rem var(--typography-body-fontfamily);color:#666;text-align:right;white-space:nowrap}
 @media (max-width:647px){.coll--deals .deals{grid-auto-columns:16.5rem!important}}
+
+/* ---------- v74 · New stage banner cards (Figma "Stage banner playground" · Card schemes 265:28700) — shown when the Stage banner control is set to "New cards" ---------- */
+.stage>.sbc{position:relative;flex:none;width:calc(100% - 8.375rem);height:25rem;border-radius:1rem;background:var(--sb-bg);color:var(--sb-ink);scroll-snap-align:start;display:flex;gap:2rem;padding:2rem;overflow:hidden;box-shadow:inset 0 0 0 1px var(--sb-bg)}
+@media (min-width:648px){.stage>.sbc{width:calc((100% - var(--dim-l)) / 1.3)}}
+.stage>.sbc:last-child{scroll-snap-align:end}
+.sbc__body{order:0;flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}
+.sbc__photo{order:1;position:relative;flex:0 0 44%;max-width:26.625rem;border-radius:.5rem;overflow:hidden}
+.sbc__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sbc__tag{position:absolute;top:1rem;right:1rem;display:inline-flex;align-items:center;gap:.25rem;height:1.5rem;padding:0 .5rem;border-radius:.5rem;background:#ffa666;color:#000;font:700 .6875rem/1 var(--typography-body-fontfamily);white-space:nowrap}
+.sbc__merch{display:flex;align-items:center;gap:1rem}
+.sbc__logo{flex:none;width:3.625rem;height:3.625rem;border-radius:.5rem;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(11,15,30,.08)}
+.sbc__logo img{display:block;width:100%;height:100%;object-fit:cover}
+.sbc__names{display:flex;flex-direction:column;align-items:flex-start;gap:.125rem;text-align:left}
+.sbc__names b{font:700 .875rem/1.25rem var(--typography-body-fontfamily);color:var(--sb-ink)}
+.sbc__names small{font:400 .75rem/1rem var(--typography-body-fontfamily);color:var(--sb-sub)}
+.sbc__copy{display:flex;flex-direction:column;gap:.5rem;max-width:30rem}
+.sbc__copy h2{margin:0;font:500 2.25rem/2.75rem var(--typography-headline-fontfamily,"New Spirit",Georgia,serif);color:var(--sb-ink)}
+.sbc__copy p{margin:0;font:400 1rem/1.5rem var(--typography-body-fontfamily);color:var(--sb-desc)}
+.sbc__cta{display:inline-flex;align-items:center;justify-content:center;height:2.5rem;padding:0 1.5rem;border-radius:9999px;background:var(--sb-cta);color:var(--sb-cta-ink);font:700 .875rem/1 var(--typography-body-fontfamily);text-decoration:none;white-space:nowrap}
+.sbc__cta:hover{filter:brightness(.92)}
+.sbc__merch--notch{display:none}
+@media (max-width:1199px){.stage>.sbc{width:calc(100% - 3rem)}}
+/* phones: Figma Device=Mobile — photo on top with the merchant in a notch, 400 px tall, the photo absorbs longer copy */
+@media (max-width:647px){
+  .stage>.sbc{width:calc(100% - 2rem);flex-direction:column;gap:0;padding:1rem 1rem 1.5rem}
+  .sbc__photo{order:0;flex:1 1 auto;max-width:none;min-height:9rem;overflow:visible}
+  .sbc__img{border-radius:.5rem}
+  .sbc__tag{top:.75rem;right:auto;left:.75rem}
+  .sbc__body{flex:none;justify-content:flex-start;align-items:stretch}
+  .sbc__body>.sbc__merch{display:none}
+  .sbc__merch--notch{display:flex;position:absolute;left:0;bottom:0;padding:1rem 1rem 0 0;background:var(--sb-bg);border-top-right-radius:.5rem}
+  .sbc__merch--notch::before,.sbc__merch--notch::after{content:"";position:absolute;width:.5rem;height:.5rem;background:radial-gradient(circle at 100% 0,transparent .5rem,var(--sb-bg) calc(.5rem + .5px))}
+  .sbc__merch--notch::before{left:0;top:-.5rem}
+  .sbc__merch--notch::after{right:-.5rem;bottom:0}
+  .sbc__merch--notch .sbc__logo{width:2.75rem;height:2.75rem}
+  .sbc__copy{padding-top:1rem;gap:.25rem;max-width:none}
+  .sbc__copy h2{font-size:1.5rem;line-height:2rem}
+  .sbc__copy h2 br{display:none}
+  .sbc__copy p{font-size:.875rem;line-height:1.3125rem}
+  .sbc__cta{width:100%;margin-top:1.5rem}
+}
+html.stg-new .stage-wrap .fade{display:none}
 </style>
 
 <script>document.documentElement.classList.add('is-loading');setTimeout(function(){document.documentElement.classList.remove('is-loading')},6000)</script>
@@ -1641,6 +1683,9 @@ html.coll-cat .coll--training,html.coll-cat .coll--pets,html.coll-cat .coll--des
       </div>
       <span class="fade"></span><button class="scroll-next" data-target="stage" aria-label="Next offer"><img src="assets/chevron-right1.svg" alt="" width="16" height="16"></button>
     </section>
+    <!-- v74 · New stage banner cards (Figma Stage banner playground · Card schemes 265:28700). Swapped into #stage by the "Stage banner" prototype control. -->
+    <template id="sbNewCards"><article class="sbc" data-sb-card="n26" data-token="Colors/Neutral/95" style="--sb-bg:#f7f2ef;--sb-ink:#0b0f1e;--sb-sub:#615e5c;--sb-desc:#615e5c;--sb-cta:#0b0f1e;--sb-cta-ink:#ffffff"><div class="sbc__photo"><img class="sbc__img" src="assets/sb-photo-n26.webp" alt="" loading="lazy"><span class="sbc__tag"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5l1.6 1.2 2-.1.6 1.9 1.6 1.2-.7 1.9.7 1.9-1.6 1.2-.6 1.9-2-.1L8 14.5l-1.6-1.2-2 .1-.6-1.9-1.6-1.2.7-1.9-.7-1.9 1.6-1.2.6-1.9 2 .1z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M6 10l4-4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="6.3" cy="6.3" r=".8" fill="currentColor"/><circle cx="9.7" cy="9.7" r=".8" fill="currentColor"/></svg>Ends in 2 days</span><div class="sbc__merch sbc__merch--notch"><span class="sbc__logo"><img src="assets/sb-logo-n26.svg" alt=""></span><span class="sbc__names"><b>N26</b><small>Sponsored • Online</small></span></div></div><div class="sbc__body"><div class="sbc__merch"><span class="sbc__logo"><img src="assets/sb-logo-n26.svg" alt=""></span><span class="sbc__names"><b>N26</b><small>Sponsored • Online</small></span></div><div class="sbc__copy"><h2>€200 cashback + €260 offered by N26</h2><p>Instead of €50</p></div><a class="sbc__cta" href="#">Activate Cashback</a></div></article><article class="sbc" data-sb-card="revolut" data-token="Colors/Quaternary/20" style="--sb-bg:#003543;--sb-ink:#ffffff;--sb-sub:#ffffff;--sb-desc:#ffffff;--sb-cta:#ffffff;--sb-cta-ink:#0b0f1e"><div class="sbc__photo"><img class="sbc__img" src="assets/sb-photo-revolut.webp" alt="" loading="lazy"><span class="sbc__tag"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5l1.6 1.2 2-.1.6 1.9 1.6 1.2-.7 1.9.7 1.9-1.6 1.2-.6 1.9-2-.1L8 14.5l-1.6-1.2-2 .1-.6-1.9-1.6-1.2.7-1.9-.7-1.9 1.6-1.2.6-1.9 2 .1z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M6 10l4-4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="6.3" cy="6.3" r=".8" fill="currentColor"/><circle cx="9.7" cy="9.7" r=".8" fill="currentColor"/></svg>Ends in 2 days</span><div class="sbc__merch sbc__merch--notch"><span class="sbc__logo"><img src="assets/sb-logo-revolut.svg" alt=""></span><span class="sbc__names"><b>Revolut</b><small>Sponsored • Online</small></span></div></div><div class="sbc__body"><div class="sbc__merch"><span class="sbc__logo"><img src="assets/sb-logo-revolut.svg" alt=""></span><span class="sbc__names"><b>Revolut</b><small>Sponsored • Online</small></span></div><div class="sbc__copy"><h2>€250 cashback</h2><p>+ €80 when you open an account and €200 in gift cards</p></div><a class="sbc__cta" href="#">Activate Cashback</a></div></article><article class="sbc" data-sb-card="airbnb" data-token="Colors/Tertiary/20" style="--sb-bg:#481f55;--sb-ink:#ffffff;--sb-sub:#ffffff;--sb-desc:#ffffff;--sb-cta:#ffffff;--sb-cta-ink:#0b0f1e"><div class="sbc__photo"><img class="sbc__img" src="assets/sb-photo-airbnb.webp" alt="" loading="lazy"><span class="sbc__tag"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5l1.6 1.2 2-.1.6 1.9 1.6 1.2-.7 1.9.7 1.9-1.6 1.2-.6 1.9-2-.1L8 14.5l-1.6-1.2-2 .1-.6-1.9-1.6-1.2.7-1.9-.7-1.9 1.6-1.2.6-1.9 2 .1z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M6 10l4-4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="6.3" cy="6.3" r=".8" fill="currentColor"/><circle cx="9.7" cy="9.7" r=".8" fill="currentColor"/></svg>Ends in 2 days</span><div class="sbc__merch sbc__merch--notch"><span class="sbc__logo"><img src="assets/sb-logo-airbnb.svg" alt=""></span><span class="sbc__names"><b>Airbnb</b><small>Sponsored • Online</small></span></div></div><div class="sbc__body"><div class="sbc__merch"><span class="sbc__logo"><img src="assets/sb-logo-airbnb.svg" alt=""></span><span class="sbc__names"><b>Airbnb</b><small>Sponsored • Online</small></span></div><div class="sbc__copy"><h2>€530 saved in total</h2><p>Cashback on stays and experiences worldwide</p></div><a class="sbc__cta" href="#">Activate Cashback</a></div></article><article class="sbc" data-sb-card="sephora" data-token="Colors/Tertiary/95" style="--sb-bg:#faecff;--sb-ink:#0b0f1e;--sb-sub:#0b0f1e;--sb-desc:#615e5c;--sb-cta:#0b0f1e;--sb-cta-ink:#ffffff"><div class="sbc__photo"><img class="sbc__img" src="assets/sb-photo-sephora.webp" alt="" loading="lazy"><span class="sbc__tag"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5l1.6 1.2 2-.1.6 1.9 1.6 1.2-.7 1.9.7 1.9-1.6 1.2-.6 1.9-2-.1L8 14.5l-1.6-1.2-2 .1-.6-1.9-1.6-1.2.7-1.9-.7-1.9 1.6-1.2.6-1.9 2 .1z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M6 10l4-4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="6.3" cy="6.3" r=".8" fill="currentColor"/><circle cx="9.7" cy="9.7" r=".8" fill="currentColor"/></svg>Ends in 2 days</span><div class="sbc__merch sbc__merch--notch"><span class="sbc__logo"><img src="assets/sb-logo-sephora.png" alt=""></span><span class="sbc__names"><b>Sephora</b><small>Sponsored • Online</small></span></div></div><div class="sbc__body"><div class="sbc__merch"><span class="sbc__logo"><img src="assets/sb-logo-sephora.png" alt=""></span><span class="sbc__names"><b>Sephora</b><small>Sponsored • Online</small></span></div><div class="sbc__copy"><h2>€100 cashback</h2><p>Dual electricity + gas offer</p></div><a class="sbc__cta" href="#">Activate Cashback</a></div></article><article class="sbc" data-sb-card="amazon" data-token="Colors/Primary/50" style="--sb-bg:#cd4c00;--sb-ink:#ffffff;--sb-sub:#ffffff;--sb-desc:#ffffff;--sb-cta:#0b0f1e;--sb-cta-ink:#ffffff"><div class="sbc__photo"><img class="sbc__img" src="assets/sb-photo-amazon.webp" alt="" loading="lazy"><span class="sbc__tag"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5l1.6 1.2 2-.1.6 1.9 1.6 1.2-.7 1.9.7 1.9-1.6 1.2-.6 1.9-2-.1L8 14.5l-1.6-1.2-2 .1-.6-1.9-1.6-1.2.7-1.9-.7-1.9 1.6-1.2.6-1.9 2 .1z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M6 10l4-4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="6.3" cy="6.3" r=".8" fill="currentColor"/><circle cx="9.7" cy="9.7" r=".8" fill="currentColor"/></svg>Ends in 2 days</span><div class="sbc__merch sbc__merch--notch"><span class="sbc__logo"><img src="assets/sb-logo-amazon.svg" alt=""></span><span class="sbc__names"><b>Amazon</b><small>Sponsored • Online</small></span></div></div><div class="sbc__body"><div class="sbc__merch"><span class="sbc__logo"><img src="assets/sb-logo-amazon.svg" alt=""></span><span class="sbc__names"><b>Amazon</b><small>Sponsored • Online</small></span></div><div class="sbc__copy"><h2>€200 cashback + €260 offered by N26</h2><p>Instead of €50</p></div><a class="sbc__cta" href="#">Activate Cashback</a></div></article><article class="sbc" data-sb-card="expedia" data-token="Colors/Secondary/5" style="--sb-bg:#0b0f1e;--sb-ink:#ffffff;--sb-sub:#ffffff;--sb-desc:#ffffff;--sb-cta:#ffffff;--sb-cta-ink:#0b0f1e"><div class="sbc__photo"><img class="sbc__img" src="assets/sb-photo-expedia.webp" alt="" loading="lazy"><span class="sbc__tag"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5l1.6 1.2 2-.1.6 1.9 1.6 1.2-.7 1.9.7 1.9-1.6 1.2-.6 1.9-2-.1L8 14.5l-1.6-1.2-2 .1-.6-1.9-1.6-1.2.7-1.9-.7-1.9 1.6-1.2.6-1.9 2 .1z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M6 10l4-4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="6.3" cy="6.3" r=".8" fill="currentColor"/><circle cx="9.7" cy="9.7" r=".8" fill="currentColor"/></svg>Ends in 2 days</span><div class="sbc__merch sbc__merch--notch"><span class="sbc__logo"><img src="assets/sb-logo-expedia.png" alt=""></span><span class="sbc__names"><b>Expedia</b><small>Sponsored • Online</small></span></div></div><div class="sbc__body"><div class="sbc__merch"><span class="sbc__logo"><img src="assets/sb-logo-expedia.png" alt=""></span><span class="sbc__names"><b>Expedia</b><small>Sponsored • Online</small></span></div><div class="sbc__copy"><h2>Ski season is here,<br>with cashback on it</h2><p>Cashback on flights, hotels and ski trips</p></div><a class="sbc__cta" href="#">Activate Cashback</a></div></article></template>
+
 
     <!-- Favourites -->
     <section class="stack">
@@ -1996,6 +2041,13 @@ new MutationObserver(chk).observe(box,{childList:true});addEventListener('resize
     <button type="button" data-dv-coll="cat" aria-pressed="false">Categories</button>
   </div>
 </div>
+<div class="ctl">
+  <span class="ctl-label" id="dv-lbl-stg">Stage banner</span>
+  <div class="seg" role="group" aria-labelledby="dv-lbl-stg">
+    <button type="button" data-dv-stg="cur" aria-pressed="true">Current</button>
+    <button type="button" data-dv-stg="new" aria-pressed="false">New cards</button>
+  </div>
+</div>
 <div class="ctl dv-viewctl">
   <span class="ctl-label" id="dv-lbl-view">View</span>
   <div class="seg" role="group" aria-labelledby="dv-lbl-view">
@@ -2053,6 +2105,8 @@ function endChk(){if(sw)sw.classList.toggle('at-end',stage.scrollLeft+stage.clie
 if(stage){stage.addEventListener('scroll',endChk,{passive:true});addEventListener('resize',endChk);endChk();}
 /* change notes: add a line with every published change (listed newest first) */
 var NOTES=[
+ {d:'17 Dec 2026',items:[
+ 'New prototype control “Stage banner”: switch between the current slides and the new stage banner cards from Figma (Stage banner playground · Card schemes): N26, Revolut, Airbnb, Sephora, Amazon and Expedia, each in its Igraal2 palette colour. On phones the photo sits on top with the merchant in a notch and the cards stay 400 px tall']},
  {d:'16 Dec 2026',items:[
  'Offer cards match the new Figma cards (Stage banner playground): offer grid and collection cards are 108 px tall with a 64 px logo and “Sponsored” bottom right; gift cards hug their content (180 px); featured deal cards are 282 px wide with “Sponsored” next to the end date']},
  {d:'15 Dec 2026',items:[
@@ -2375,4 +2429,19 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 
 
 <script>(function(){[].slice.call(document.querySelectorAll('.ogrid__tabs')).forEach(function(t){t.addEventListener('click',function(e){var b=e.target.closest('.opill');if(!b)return;[].slice.call(t.children).forEach(function(x){x.classList.toggle('is-on',x===b);x.setAttribute('aria-selected',x===b)})})})})();</script>
+<script>/* v74 · Stage banner control: swaps the current slides for the new Figma stage banner cards (Card schemes 265:28700) */
+(function(){var R=document.documentElement,st=document.getElementById('stage'),tpl=document.getElementById('sbNewCards');if(!st||!tpl)return;
+var stash=null;
+function ap(v){v=v==='new'?'new':'cur';var isNew=R.classList.contains('stg-new');
+ [].slice.call(document.querySelectorAll('[data-dv-stg]')).forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-dv-stg')===v))});
+ if((v==='new')===isNew&&(v!=='new'||st.querySelector('.sbc')))return;
+ if(v==='new'){if(!stash){stash=document.createDocumentFragment();while(st.firstChild)stash.appendChild(st.firstChild)}st.appendChild(tpl.content.cloneNode(true))}
+ else{[].slice.call(st.querySelectorAll('.sbc')).forEach(function(c){c.remove()});if(stash){st.appendChild(stash);stash=null}}
+ R.classList.toggle('stg-new',v==='new');st.scrollLeft=0;st.dispatchEvent(new Event('scroll'));window.dispatchEvent(new Event('resize'))}
+var v='cur';try{v=localStorage.getItem('hp2w-stg')||'cur'}catch(x){}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){ap(v)});else ap(v);
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-dv-stg]');if(!b)return;var nv=b.getAttribute('data-dv-stg');try{if(!R.classList.contains('is-embed'))localStorage.setItem('hp2w-stg',nv)}catch(x){}ap(nv)});
+/* the mobile preview (iframe) follows the control */
+addEventListener('storage',function(e){if(e.key==='hp2w-stg')ap(e.newValue)});
+})();</script>
 </html>
