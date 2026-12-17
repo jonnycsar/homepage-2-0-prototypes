@@ -1520,10 +1520,10 @@ html.coll-cat .coll--training,html.coll-cat .coll--pets,html.coll-cat .coll--des
 
 /* ---------- v74 · New stage banner cards (Figma "Stage banner playground" · Card schemes 265:28700) — shown when the Stage banner control is set to "New cards" ---------- */
 .stage>.sbc{position:relative;flex:none;width:calc(100% - 8.375rem);height:25rem;border-radius:1rem;background:var(--sb-bg);color:var(--sb-ink);scroll-snap-align:start;display:flex;gap:2rem;padding:2rem;overflow:hidden;box-shadow:inset 0 0 0 1px var(--sb-bg)}
-@media (min-width:648px){.stage>.sbc{width:calc((100% - var(--dim-l)) / 1.3)}}
+@media (min-width:648px){.stage>.sbc{width:calc((100% - 2 * var(--dim-l)) / 1.5)}}
 .stage>.sbc:last-child{scroll-snap-align:end}
 .sbc__body{order:0;flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}
-.sbc__photo{order:1;position:relative;flex:0 0 44%;max-width:26.625rem;border-radius:.5rem;overflow:hidden}
+.sbc__photo{order:1;position:relative;flex:0 0 55%;border-radius:.5rem;overflow:hidden}
 .sbc__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .sbc__tag{position:absolute;top:1rem;right:1rem;display:inline-flex;align-items:center;gap:.25rem;height:1.5rem;padding:0 .5rem;border-radius:.5rem;background:#ffa666;color:#000;font:700 .6875rem/1 var(--typography-body-fontfamily);white-space:nowrap}
 .sbc__merch{display:flex;align-items:center;gap:1rem}
@@ -1533,7 +1533,7 @@ html.coll-cat .coll--training,html.coll-cat .coll--pets,html.coll-cat .coll--des
 .sbc__names b{font:700 .875rem/1.25rem var(--typography-body-fontfamily);color:var(--sb-ink)}
 .sbc__names small{font:400 .75rem/1rem var(--typography-body-fontfamily);color:var(--sb-sub)}
 .sbc__copy{display:flex;flex-direction:column;gap:.5rem;max-width:30rem}
-.sbc__copy h2{margin:0;font:500 2.25rem/2.75rem var(--typography-headline-fontfamily,"New Spirit",Georgia,serif);color:var(--sb-ink)}
+.sbc__copy h2{margin:0;font:500 clamp(1.75rem,2.4vw,2.25rem)/1.22 var(--typography-headline-fontfamily,"New Spirit",Georgia,serif);color:var(--sb-ink)}
 .sbc__copy p{margin:0;font:400 1rem/1.5rem var(--typography-body-fontfamily);color:var(--sb-desc)}
 .sbc__cta{display:inline-flex;align-items:center;justify-content:center;height:2.5rem;padding:0 1.5rem;border-radius:9999px;background:var(--sb-cta);color:var(--sb-cta-ink);font:700 .875rem/1 var(--typography-body-fontfamily);text-decoration:none;white-space:nowrap}
 .sbc__cta:hover{filter:brightness(.92)}
@@ -2106,6 +2106,7 @@ if(stage){stage.addEventListener('scroll',endChk,{passive:true});addEventListene
 /* change notes: add a line with every published change (listed newest first) */
 var NOTES=[
  {d:'17 Dec 2026',items:[
+ 'New stage banner cards: narrower on desktop (about 1.5 cards in view) with a wider photo (55% of the card)',
  'New prototype control “Stage banner”: switch between the current slides and the new stage banner cards from Figma (Stage banner playground · Card schemes): N26, Revolut, Airbnb, Sephora, Amazon and Expedia, each in its Igraal2 palette colour. On phones the photo sits on top with the merchant in a notch and the cards stay 400 px tall']},
  {d:'16 Dec 2026',items:[
  'Offer cards match the new Figma cards (Stage banner playground): offer grid and collection cards are 108 px tall with a 64 px logo and “Sponsored” bottom right; gift cards hug their content (180 px); featured deal cards are 282 px wide with “Sponsored” next to the end date']},
