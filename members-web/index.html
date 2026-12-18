@@ -2132,8 +2132,8 @@ new MutationObserver(chk).observe(box,{childList:true});chk();})();</script>
 <div class="ctl">
   <span class="ctl-label" id="dv-lbl-stg">Stage banner</span>
   <div class="seg" role="group" aria-labelledby="dv-lbl-stg">
-    <button type="button" data-dv-stg="cur" aria-pressed="true">Current</button>
-    <button type="button" data-dv-stg="new" aria-pressed="false">New cards</button>
+    <button type="button" data-dv-stg="cur" aria-pressed="false">Current</button>
+    <button type="button" data-dv-stg="new" aria-pressed="true">New cards</button>
   </div>
 </div>
 <div class="ctl dv-viewctl">
@@ -2542,13 +2542,14 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 <script>/* v74 · Stage banner control: swaps the current slides for the new Figma stage banner cards (Card schemes 265:28700) */
 (function(){var R=document.documentElement,st=document.getElementById('stage'),tpl=document.getElementById('sbNewCards');if(!st||!tpl)return;
 var stash=null;
-function ap(v){v=v==='new'?'new':'cur';var isNew=R.classList.contains('stg-new');
+function ap(v){v=v==='cur'?'cur':'new';var isNew=R.classList.contains('stg-new');
  [].slice.call(document.querySelectorAll('[data-dv-stg]')).forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-dv-stg')===v))});
  if((v==='new')===isNew&&(v!=='new'||st.querySelector('.sbc')))return;
  if(v==='new'){if(!stash){stash=document.createDocumentFragment();while(st.firstChild)stash.appendChild(st.firstChild)}st.appendChild(tpl.content.cloneNode(true))}
  else{[].slice.call(st.querySelectorAll('.sbc')).forEach(function(c){c.remove()});if(stash){st.appendChild(stash);stash=null}}
  R.classList.toggle('stg-new',v==='new');st.scrollLeft=0;st.dispatchEvent(new Event('scroll'));window.dispatchEvent(new Event('resize'))}
-var v='cur';try{v=localStorage.getItem('hp2w-stg')||'cur'}catch(x){}
+/* Figma sync 18 Dec · the spec's S03 Stage banner now shows these cards, so they are the default; "Current" brings back the old slides */
+var v='new';try{v=localStorage.getItem('hp2w-stg')||'new'}catch(x){}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){ap(v)});else ap(v);
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-dv-stg]');if(!b)return;var nv=b.getAttribute('data-dv-stg');try{if(!R.classList.contains('is-embed'))localStorage.setItem('hp2w-stg',nv)}catch(x){}ap(nv)});
 /* the mobile preview (iframe) follows the control */
