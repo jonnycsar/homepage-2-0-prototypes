@@ -1700,6 +1700,8 @@ html.stg-new .stage-wrap .fade{display:none}
 @media (max-width:647px){.coll .tile{width:181px!important}.coll .coll__shops{grid-auto-columns:181px!important;column-gap:12px!important}}
 /* Figma sync 22 Dec evening · Your favorites 'See all' is 14/18 px semibold on phones too (Figma S04 mobile, Button 1.2.0; the .875rem label shrank to 12.25 px with the 14 px phone root size) */
 .link-btn--text{font-size:14px;line-height:18px}
+/* Figma sync 22 Dec evening · Spotlight on phones (Figma S01 mobile, Cards (swipe · snap per card) 12510:27): cards 336 px wide at 390 px, 12 px apart, 16 px from the screen edge */
+@media (max-width:647px){.latest .latest__cards{padding-left:16px!important;padding-right:16px!important;gap:12px!important;scroll-padding:0 16px}.latest .status-card.sc-compact{width:calc(100vw - 54px)!important}}
 </style>
 
 <script>document.documentElement.classList.add('is-loading');setTimeout(function(){document.documentElement.classList.remove('is-loading')},6000)</script>
