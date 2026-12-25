@@ -1723,6 +1723,15 @@ html.stg-new .stage-wrap .fade{display:none}
   #favs .shop__fav{top:16px;right:16px}
   #partners .shop__spons{margin-top:auto;top:0;font:400 12px/16px var(--typography-body-fontfamily);color:#666}
 }
+/* Figma sync 25 Dec evening · desktop Popular this week shop collections (Figma S07 desktop 12413:3709: Collection · Best offers in training / Treat your best friend / Set up my desk for focus): 32 px left padding, 240 px intro column, 32 px gap, so the shop cards start 304 px from the island edge (were 40 / 256 / 328 px); 96 px illustration, 10 px between illustration, title and See all; the intro is centred and the shop rows keep 5 px above / 11 px below the cards, so the islands are 308 / 308 / 316 px tall (were 296 / 296 / 328 px with a 112 px illustration) */
+@media (min-width:1200px){
+  .coll.coll--training,.coll.coll--pets,.coll.coll--desk{grid-template-columns:240px minmax(0,1fr);padding-left:32px;align-items:center}
+  .coll--training .coll__intro,.coll--pets .coll__intro,.coll--desk .coll__intro{gap:0;padding-top:0}
+  .coll--training .coll__ill,.coll--pets .coll__ill,.coll--desk .coll__ill{width:96px;height:96px;margin:0}
+  .coll--training .coll__intro h3,.coll--pets .coll__intro h3,.coll--desk .coll__intro h3{margin-top:10px}
+  .coll--training .coll__intro .link-btn--inline,.coll--pets .coll__intro .link-btn--inline,.coll--desk .coll__intro .link-btn--inline{margin-top:10px}
+  .coll--training .coll__shops,.coll--pets .coll__shops,.coll--desk .coll__shops{margin-top:-7px;margin-bottom:-9px}
+}
 </style>
 
 <script>document.documentElement.classList.add('is-loading');setTimeout(function(){document.documentElement.classList.remove('is-loading')},6000)</script>
