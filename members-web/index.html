@@ -1732,6 +1732,15 @@ html.stg-new .stage-wrap .fade{display:none}
   .coll--training .coll__intro .link-btn--inline,.coll--pets .coll__intro .link-btn--inline,.coll--desk .coll__intro .link-btn--inline{margin-top:10px}
   .coll--training .coll__shops,.coll--pets .coll__shops,.coll--desk .coll__shops{margin-top:-7px;margin-bottom:-9px}
 }
+/* Figma sync 25 Dec evening · desktop Featured offers (Figma S07 desktop, Collection · Featured offers (2 rows) 12413:1186): 32 px left padding and 240 px intro column, so the deal cards start 304 px from the island edge (were 40 / 256 / 328 px); deal cards 282 px wide, 12 px apart (were 266 px); 112 px illustration in the corner of the intro, title 16 px below it, See all 10 px below the title */
+@media (min-width:1200px){
+  .coll.coll--deals{grid-template-columns:240px minmax(0,1fr);padding-left:32px}
+  .coll--deals .coll__intro{gap:0;padding-top:0}
+  .coll--deals .coll__ill{margin:0}
+  .coll--deals .coll__intro h3{margin-top:16px}
+  .coll--deals .coll__intro .link-btn--inline{margin-top:10px}
+  .coll--deals .deals{grid-auto-columns:282px!important;column-gap:12px}
+}
 </style>
 
 <script>document.documentElement.classList.add('is-loading');setTimeout(function(){document.documentElement.classList.remove('is-loading')},6000)</script>
