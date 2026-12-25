@@ -1741,6 +1741,15 @@ html.stg-new .stage-wrap .fade{display:none}
   .coll--deals .coll__intro .link-btn--inline{margin-top:10px}
   .coll--deals .deals{grid-auto-columns:282px!important;column-gap:12px}
 }
+/* Figma sync 25 Dec evening · desktop Cashback, instantly (Figma S08 desktop 12413:4403): 32 px left padding, 240 px intro column, gift cards 304 px from the island edge (were 40 / 256 / 328 px); 96 px illustration, 10 px between illustration, title, line and See all, line 14 px with normal line height; the card row keeps 5 px above / 11 px below the cards, so the island is 328 px tall (was 344 px with a 112 px illustration) */
+@media (min-width:1200px){
+  .gcw{grid-template-columns:240px minmax(0,1fr)!important;padding-left:32px}
+  .gcw__intro{gap:10px}
+  .gcw__ill{width:96px;height:96px;margin:0}
+  .gcw__intro p{line-height:normal}
+  .gcw__all{margin-top:0}
+  .gcw__list.gcw__list--shops{padding-top:5px;padding-bottom:11px}
+}
 </style>
 
 <script>document.documentElement.classList.add('is-loading');setTimeout(function(){document.documentElement.classList.remove('is-loading')},6000)</script>
