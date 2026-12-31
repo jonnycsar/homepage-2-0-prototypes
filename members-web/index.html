@@ -1771,6 +1771,10 @@ html.stg-new .stage-wrap .fade{display:none}
 }
 /* Figma Section title desktop (S05 12413:3342, S06 12413:3505, S07 12413:3709, S09 12413:4515): body 14/22, title block 58 px */
 @media (min-width:648px){.section-title:not(.section-title--lg) p{line-height:22px}#partners{padding-top:20px!important}}
+/* Figma S04 (12413:3146 / 14909:63857) and S06 desktop (12413:3505): the swipe row keeps 11 px (Your favorites) and 16 px (Our partners) below the cards before the next section; favourite cards are 168 px on mobile too */
+.shops-wrap:has(#favs){margin-bottom:11px}
+@media (min-width:648px){.shops-wrap:has(#partners){margin-bottom:16px}}
+@media (max-width:647px){#favs .shop:not(.shop--add){height:168px!important}}
 </style>
 
 <script>document.documentElement.classList.add('is-loading');setTimeout(function(){document.documentElement.classList.remove('is-loading')},6000)</script>
