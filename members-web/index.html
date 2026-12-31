@@ -1761,6 +1761,14 @@ html.stg-new .stage-wrap .fade{display:none}
 /* Figma sync 31 Dec · App banner rating (Figma S10 'Rating' 16135:60142 desktop / 16136:60344 mobile): five 32 px 'Rating Star' boxes with no gap, each holding a 24 px star (star-01 inset 12.5 %); the stars were 24 px boxes 8 px apart with a 19 px star, so they looked smaller */
 .offer--app .app-stars{gap:0!important;height:32px;align-items:center}
 .offer--app .app-stars svg{width:32px!important;height:32px!important;flex:none}
+/* Figma sync 31 Dec · mobile Spotlight + Discovery highlights (Figma Mobile 390: S01 14909:63024 = 24 px top, greeting, 8 px, cards row 8 / 96 / 16 px, 8 px, dots row 8 / 6 px, 32 px bottom = 238 px; S02 14909:63216 starts 18 px above its end, 24 px corners, tiles 16 + 10 px below its top; S03 16 px below S02 with its card 8 px below its top, so the card is 24 px below the sheet). The cards sat 5 px higher, the dots 23 px higher, the tiles 17 px lower in the sheet and the stage banner card 9 px lower */
+@media (max-width:647px){
+  .content__wrap>section.latest{padding:24px 0 32px!important;gap:8px!important}
+  .content__wrap>section.latest #latest-cards,.content__wrap>section.latest .latest__cards{padding-top:8px!important;padding-bottom:16px!important;margin-top:0!important;margin-bottom:0!important}
+  .content__wrap>section.latest .dots{padding:8px 0 0!important}
+  .content__wrap>section.cats-wrap{margin-top:-46px!important;padding-top:0!important;border-radius:24px 24px 0 0!important}
+  .content__wrap>section.cats-wrap+section.stage-wrap{margin-top:-4px}
+}
 </style>
 
 <script>document.documentElement.classList.add('is-loading');setTimeout(function(){document.documentElement.classList.remove('is-loading')},6000)</script>
