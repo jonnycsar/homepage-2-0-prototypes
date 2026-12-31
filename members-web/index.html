@@ -2286,6 +2286,9 @@ function endChk(){if(sw)sw.classList.toggle('at-end',stage.scrollLeft+stage.clie
 if(stage){stage.addEventListener('scroll',endChk,{passive:true});addEventListener('resize',endChk);endChk();}
 /* change notes: add a line with every published change (listed newest first) */
 var NOTES=[
+ {d:'31 Dec 2026',items:[
+ 'App banner: the rating stars are bigger (24 px stars, 32 px apart), desktop and mobile, as in Figma',
+ 'Mobile: Here\'s your latest has a little more room around the card and the dots, and the category tiles and stage banner sit closer under it, as in Figma']},
  {d:'30 Dec 2026',items:[
  'Category tiles under Here\'s your latest have softer 16 px corners (desktop and mobile), and on desktop the row is a little tighter, so everything below moves up 14 px, as in Figma',
  'Desktop: Here\'s your latest is a little taller (195 px), with a bigger greeting (24 px, one line) and title (36 px), and the cards are 336, 370, 307 and 323 px wide, as in Figma']},
