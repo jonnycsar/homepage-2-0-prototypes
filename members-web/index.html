@@ -1214,6 +1214,7 @@ html.coll-cat .coll--training,html.coll-cat .coll--pets,html.coll-cat .coll--des
 .cats .cat--wide{width:auto;min-width:5.1rem}.cats .cat--wide .cat__label{overflow:visible}
 /* S02 · long labels wrap to two lines inside the tile width, as in Figma */
 .cats .cat--wrap .cat__label{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.2}
+@media (min-width:648px){.cats-wrap{min-height:8.6875rem}.cat{gap:.2836rem}.cats .cat--wrap .cat__label{line-height:1.24}} /* desktop category tiles: 4.5 px to the label, two-line labels 17 px a line, as in Figma S02 CategorySlot 12413:456 (slot 138 px, row 139 px) */
 /* v55 · deal countdown as tag */
 .deal__img{position:relative}
 .deal__img .deal__ends{position:absolute;top:.75rem;left:.75rem;display:flex;align-items:center;gap:.375rem;background:#0D0D0D;color:#fff;border-radius:var(--radius-sm);padding:.375rem .625rem;font:600 .75rem/1rem var(--typography-body-fontfamily);text-transform:uppercase;letter-spacing:.02em}
