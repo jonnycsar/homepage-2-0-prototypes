@@ -2300,6 +2300,10 @@ function endChk(){if(sw)sw.classList.toggle('at-end',stage.scrollLeft+stage.clie
 if(stage){stage.addEventListener('scroll',endChk,{passive:true});addEventListener('resize',endChk);endChk();}
 /* change notes: add a line with every published change (listed newest first) */
 var NOTES=[
+ {d:'1 Jan 2027',items:[
+ 'Desktop: the category row is a little taller (139 px), so the stage banner and everything below sit 3 px lower, as in Figma',
+ 'Featured offers deal cards are 1 px shorter (277 px on desktop), and on desktop Popular this week starts 2 px lower under the offer grid, as in Figma',
+ 'Mobile: the offer grid title has 6 px above its subtitle and the band sits closer under it (16 px); the Popular this week title has no gap above its subtitle, as in Figma']},
  {d:'31 Dec 2026 (evening)',items:[
  'Desktop: the line under the section titles (Top collections, Our partners, Popular this week, How iGraal works) has a little more line height (22 px), as in Figma',
  'Your favorites and Our partners leave a little more room under their shop cards before the next section (11 px and 16 px), as in Figma',
